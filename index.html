@@ -102,6 +102,88 @@
         color: #8f9aba;
         font-size: 13px;
       }
+      .patch-search {
+        margin: 20px 0 26px;
+        padding: 16px;
+        border: 1px solid #8da4dc38;
+        border-radius: 14px;
+        background: #ffffff05;
+      }
+      .patch-search label {
+        display: block;
+        margin-bottom: 8px;
+        color: #dffcff;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .patch-search input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #8da4dc55;
+        border-radius: 9px;
+        background: #090d20;
+        color: #f1f4ff;
+        font: inherit;
+      }
+      .patch-search input:focus-visible,
+      .patch-nav button:focus-visible,
+      .history-version summary:focus-visible {
+        outline: 2px solid #65e9ed;
+        outline-offset: 3px;
+      }
+      .patch-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .patch-nav button {
+        min-height: 38px;
+        padding: 8px 12px;
+        border: 1px solid #8da4dc38;
+        border-radius: 9px;
+        background: #ffffff08;
+        color: #c4cce2;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .patch-nav button:hover {
+        border-color: #65e9ed99;
+        color: #65e9ed;
+      }
+      .patch-nav button[hidden],
+      #patch-search-empty[hidden] {
+        display: none;
+      }
+      #patch-search-empty {
+        margin-bottom: 0;
+        font-size: 13px;
+      }
+      .history-version {
+        scroll-margin-top: 16px;
+      }
+      .history-version summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: #dffcff;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style-position: inside;
+      }
+      .history-version summary span {
+        color: #65e9ed;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .history-version[open] summary {
+        margin-bottom: 12px;
+      }
       @media (max-width: 480px) {
         body {
           padding: 12px;
@@ -114,13 +196,78 @@
           font-size: 14px;
         }
       }
-    </style>
+          .tab-list {
+        display: flex;
+        gap: 10px;
+        margin: 24px 0 28px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ffffff20;
+      }
+      .tab-button {
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 1px solid #8da4dc38;
+        border-radius: 12px;
+        background: #ffffff08;
+        color: #c4cce2;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tab-button[aria-selected='true'] {
+        border-color: #65e9ed99;
+        background: #65e9ed18;
+        color: #65e9ed;
+      }
+      .tab-button:focus-visible {
+        outline: 2px solid #65e9ed;
+        outline-offset: 3px;
+      }
+      .tab-panel[hidden] {
+        display: none;
+      }
+      .history-intro {
+        margin-bottom: 24px;
+      }
+      .history-version {
+        margin: 20px 0;
+        padding: 20px;
+        border: 1px solid #8da4dc38;
+        border-radius: 16px;
+        background: #ffffff05;
+      }
+      .history-version h2 {
+        margin-top: 0;
+      }
+      .history-version ul {
+        margin-bottom: 0;
+      }
+      @media (max-width: 480px) {
+        .tab-list {
+          gap: 8px;
+        }
+        .tab-button {
+          flex: 1;
+          padding: 9px 10px;
+          font-size: 13px;
+        }
+        .history-version {
+          padding: 16px;
+        }
+      }
+</style>
   </head>
   <body>
     <main>
-      <p class="brand">Órbita</p>
+      <p class="brand">&#211;rbita</p>
+      <div class="tab-list" role="tablist" aria-label="Navega&#231;&#227;o da p&#225;gina">
+        <button id="policy-tab" class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="policy-panel" tabindex="0">Pol&#237;tica de privacidade</button>
+        <button id="updates-tab" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="updates-panel" tabindex="-1">Atualiza&#231;&#245;es</button>
+      </div>
+      <section id="policy-panel" class="tab-panel" role="tabpanel" aria-labelledby="policy-tab" tabindex="0">
       <h1>Política de Privacidade</h1>
-      <p class="updated">Última atualização: 24 de novembro de 2026</p>
+      <p class="updated">&#218;ltima atualiza&#231;&#227;o: 28 de novembro de 2026</p>
 
       <p>
         Esta política explica como o jogo Órbita trata informações durante o uso do aplicativo. O Órbita é um
@@ -132,50 +279,12 @@
       <p><strong>Contato sobre privacidade:</strong> kelvinsousa214@gmail.com</p>
 
       <h2>Dados armazenados no dispositivo</h2>
-      <p>
-        O jogo salva informações localmente no dispositivo para manter o progresso e as preferências. Isso
-        inclui:
-      </p>
-      <ul>
-        <li>
-          os dois perfis locais, o perfil selecionado, o nível atual, o checkpoint e o nível em que a partida
-          terminou;
-        </li>
-        <li>recorde, estrelas coletadas, alvos atingidos e escudos guardados;</li>
-        <li>itens cosméticos do hangar desbloqueados ou equipados e, quando aplicável, suas datas de validade;</li>
-        <li>preferências de som, tipo de controle e sensibilidade do joystick;</li>
-        <li>se o tutorial já foi concluído; e</li>
-        <li>um identificador aleatório da instalação, usado somente quando um código de presente é resgatado.</li>
-      </ul>
-      <p>
-        Essas informações são usadas para salvar e apresentar o progresso, os itens e as configurações do jogo.
-        Os perfis são espaços locais de progresso; não são contas de usuário. O progresso e as configurações
-        não são sincronizados entre dispositivos. O identificador aleatório é criado e mantido no dispositivo;
-        ele pode mudar se os dados locais forem apagados ou se o aplicativo for reinstalado.
-      </p>
+      <p>O jogo salva informações localmente para manter o progresso e as preferências. Isso inclui os dois perfis, o perfil selecionado, o nível e checkpoint, recordes, estatísticas, escudos, skins desbloqueadas/equipadas e seus prazos, preferências de som e controles, conclusão do tutorial e um identificador aleatório da instalação usado no resgate de códigos.</p>
+      <p>Esses dados são usados para apresentar e continuar a partida. Os dois perfis são espaços de progresso do jogo, não contas independentes de usuário. O identificador de instalação usado em códigos de presente pode mudar quando os dados locais são apagados ou o app é reinstalado.</p>
 
-      <h2>Resgate de códigos de presente</h2>
-      <p>
-        O resgate é opcional. Quando você envia um código, o Órbita transmite o código digitado, o identificador
-        aleatório da instalação e um identificador técnico da solicitação ao Google Apps Script, serviço usado
-        para validar os códigos. O serviço consulta uma planilha do Google e, em caso de resgate, registra o
-        código, o identificador da instalação, a data do resgate e os itens concedidos. Esses dados são usados
-        para validar a oferta, impedir que o mesmo código seja resgatado novamente pela mesma instalação,
-        contabilizar usos e conceder os itens correspondentes.
-      </p>
-      <p>
-        O resgate não exige nome, e-mail ou criação de conta. O identificador da instalação não é um identificador
-        de conta e pode ser recriado após a remoção dos dados locais ou a reinstalação do app. Ao se conectar ao
-        serviço, dados técnicos da conexão, como endereço IP e informações do navegador ou dispositivo, também
-        podem ser processados pelo Google conforme seus serviços e políticas. Consulte a
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.
-      </p>
-      <p>
-        Os itens concedidos e seus prazos de validade são salvos no perfil local do jogo. A planilha mantém um
-        registro administrativo do resgate; ela não recebe o restante do progresso do jogador.
-      </p>
-
-      <h2>Fontes fornecidas pelo Google Fonts</h2>
+      <h2>Resgate de c&#243;digos de presente</h2>
+      <p>O resgate &#233; opcional. Ao solicitar um resgate, o jogo envia ao Google o c&#243;digo informado, um identificador aleat&#243;rio desta instala&#231;&#227;o e dados t&#233;cnicos necess&#225;rios para processar a solicita&#231;&#227;o. Se o c&#243;digo for aceito, o servi&#231;o registra o c&#243;digo, o identificador da instala&#231;&#227;o, a data e os itens concedidos para validar a oferta, evitar repeti&#231;&#245;es pela mesma instala&#231;&#227;o e contabilizar usos. Esses registros n&#227;o incluem o restante do progresso do jogo. Dados t&#233;cnicos de conex&#227;o, como endere&#231;o IP e informa&#231;&#245;es do navegador ou dispositivo, podem ser processados pelo Google conforme suas pol&#237;ticas. O resgate n&#227;o exige nome, e-mail ou cria&#231;&#227;o de conta, e o identificador local pode mudar ap&#243;s apagar os dados ou reinstalar o app.</p>
+      <p>Os itens concedidos e seus prazos ficam no perfil do jogo. Para d&#250;vidas ou solicita&#231;&#245;es sobre um registro de resgate, contate o respons&#225;vel por privacidade e informe o c&#243;digo e uma data aproximada; n&#227;o envie senhas ou outros dados sens&#237;veis. Consulte a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Pol&#237;tica de Privacidade do Google</a>.</p><h2>Fontes fornecidas pelo Google Fonts</h2>
       <p>
         Além do serviço de resgate descrito acima, a interface solicita as fontes Outfit e DM Mono ao Google Fonts quando há conexão com a internet. Para
         atender a essa solicitação, dados técnicos de conexão — como endereço IP, informações do
@@ -186,41 +295,13 @@
         >.
       </p>
 
-      <h2>Contas, anúncios e rastreamento</h2>
-      <p>
-        A versão atual não permite criar contas, não contém anúncios nem compras no aplicativo e não usa
-        ferramentas próprias de analytics ou rastreamento publicitário. O envio de dados ao serviço de códigos
-        ocorre somente quando o jogador escolhe resgatar um código.
-      </p>
-
-      <h2>Armazenamento, retenção e exclusão</h2>
-      <p>
-        Os dados de progresso, configurações e itens do hangar permanecem no armazenamento local do app ou do navegador até serem apagados.
-        Para removê-los, limpe os dados do aplicativo nas configurações do dispositivo ou os dados do site no
-        navegador. A desinstalação normalmente remove os dados locais associados ao app; restaurações de
-        backup do sistema podem recuperar dados conforme as configurações do dispositivo. O jogo não mantém
-        cópia do progresso ou dos itens do hangar em servidores. Os registros de resgate ficam na planilha
-        administrativa enquanto forem necessários para controle dos códigos e podem ser excluídos mediante
-        solicitação ao contato de privacidade abaixo. Para localizar um registro, informe o código resgatado e
-        uma data aproximada; não envie senhas nem outros dados sensíveis. Apagar os dados locais remove o
-        identificador deste dispositivo, mas não apaga automaticamente registros de resgate já feitos.
-      </p>
-
-      <h2>Segurança</h2>
-      <p>
-        Os dados locais são protegidos também pelos controles de segurança do dispositivo e do sistema
-        operacional. As conexões com Google Fonts e com o serviço de resgate usam HTTPS. Os registros de
-        resgate são mantidos em uma planilha administrativa do Google e estão sujeitos às medidas e políticas
-        aplicáveis aos serviços do Google.
-      </p>
-
-      <h2>Crianças e público</h2>
-      <p>
-        Não é necessário informar nome, contato ou localização para jogar ou resgatar códigos. O resgate envia
-        o código escolhido e um identificador aleatório da instalação, além dos dados técnicos de conexão que
-        podem ser tratados pelo Google. A classificação etária e o público-alvo do app serão informados na loja
-        conforme as declarações preenchidas pelo desenvolvedor.
-      </p>
+      <h2>Conta, an&#250;ncios e m&#233;tricas</h2>
+      <p>O jogo n&#227;o cria um sistema pr&#243;prio de contas e n&#227;o cont&#233;m an&#250;ncios nem compras no aplicativo. No Android, conectar o Google Play Games &#233; opcional e n&#227;o impede jogar. Quando conectado, o nome de jogador pode ser exibido no menu e a conta &#233; usada para associar o salvamento em nuvem. O jogo n&#227;o solicita nem recebe a senha ou o endere&#231;o de e-mail da conta Google.</p>
+      <p>A vers&#227;o Android utiliza um servi&#231;o de m&#233;tricas fornecido pelo Google. Ele pode processar automaticamente eventos gerais de uso, intera&#231;&#245;es com o app e identificadores t&#233;cnicos para avaliar o uso e a estabilidade. O jogo n&#227;o envia eventos de m&#233;tricas personalizados. Esses dados s&#227;o tratados conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Pol&#237;tica de Privacidade do Google</a>. O envio de dados para validar c&#243;digos ocorre somente quando o jogador solicita um resgate.</p><h2>Armazenamento, reten&#231;&#227;o e exclus&#227;o</h2>
+      <p>O progresso, as prefer&#234;ncias e os itens do hangar s&#227;o mantidos localmente at&#233; que os dados do app ou do site sejam apagados. No Android conectado ao Google Play Games, uma c&#243;pia dos dois perfis de progresso — incluindo fase, checkpoint, recordes, estat&#237;sticas e skins — &#233; sincronizada pelo Saved Games do Google Play Games Services. Prefer&#234;ncias de som e controle e o identificador usado para resgate de c&#243;digos n&#227;o fazem parte dessa c&#243;pia. Sem conex&#227;o, o servi&#231;o pode manter altera&#231;&#245;es localmente e sincroniz&#225;-las quando a conex&#227;o voltar. Apagar os dados locais n&#227;o remove a c&#243;pia na nuvem. Os dados do Play Games podem ser exclu&#237;dos nas configura&#231;&#245;es do perfil; se ainda houver progresso local em um dispositivo, ele poder&#225; ser sincronizado novamente quando a conta for conectada. Consulte <a href="https://support.google.com/googleplay/answer/9130646" target="_blank" rel="noopener noreferrer">como excluir dados do Play Games</a>. Para apagar o progresso local, limpe os dados do app no dispositivo. A exclus&#227;o dos dados do Play Games n&#227;o remove registros de resgate.</p>
+      <p>Os registros de resgate podem ser mantidos pelo tempo necess&#225;rio para validar e controlar as ofertas. Eles podem ser exclu&#237;dos mediante solicita&#231;&#227;o ao contato de privacidade. Apagar os dados locais remove o identificador desta instala&#231;&#227;o, mas n&#227;o exclui automaticamente registros de resgate anteriores.</p><h2>Seguran&#231;a</h2>
+      <p>Os dados locais s&#227;o protegidos pelos controles de seguran&#231;a do dispositivo e do sistema operacional. A transmiss&#227;o de informa&#231;&#245;es aos servi&#231;os externos usados pelo app ocorre por conex&#245;es protegidas. Consulte as pol&#237;ticas dos fornecedores para conhecer as pr&#225;ticas de seguran&#231;a aplic&#225;veis.</p><h2>Crianças e público</h2>
+      <p>Não é necessário informar nome, contato ou localização para jogar ou resgatar códigos. Se o jogador optar por conectar o Google Play Games, o serviço fornece o nome de jogador (gamertag) e associa o salvamento de progresso à conta conectada. O resgate de códigos envia o código escolhido e um identificador aleatório da instalação, além dos dados técnicos de conexão que podem ser tratados pelo Google. A classificação etária e o público-alvo do app serão informados na loja conforme as declarações preenchidas pelo desenvolvedor.</p>
 
       <h2>Alterações nesta política</h2>
       <p>
@@ -234,7 +315,109 @@
         <strong>Kelvin</strong> pelo e-mail <strong>kelvinsousa214@gmail.com</strong>.
       </p>
 
-      <footer>Órbita · Política de Privacidade · Atualizada em 24 de novembro de 2026</footer>
-    </main>
-  </body>
+      <footer>Órbita · Política de Privacidade · Atualizada em 28 de novembro de 2026</footer>
+          </section>
+      <section id="updates-panel" class="tab-panel" role="tabpanel" aria-labelledby="updates-tab" tabindex="0" hidden>
+        <h1>Hist&#243;rico de atualiza&#231;&#245;es</h1>
+        <p class="updated">Notas p&#250;blicas organizadas por vers&#227;o, desde o Patch 1.2.</p>
+        <div class="patch-search">
+          <label for="patch-search">Buscar um patch ou uma atualiza&#231;&#227;o</label>
+          <input id="patch-search" type="search" placeholder="Ex.: 1.2, hangar ou joystick" autocomplete="off" />
+          <nav id="patch-nav" class="patch-nav" aria-label="Lista de patches">
+            <button type="button" data-patch-target="patch-1-3">Patch 1.3 · Mais recente</button>
+            <button type="button" data-patch-target="patch-1-2">Patch 1.2</button>
+          </nav>
+          <p id="patch-search-empty" hidden>Nenhum patch corresponde &#224; busca.</p>
+        </div>
+        <details id="patch-1-3" class="history-version" data-patch-version="1.3" open>
+          <summary>Patch 1.3 <span>Mais recente</span></summary>
+          <ul>
+            <li>Hangar adaptado para telas com pouca altura, com rolagem de itens e pr&#233;vias ajustadas.</li>
+            <li>Skin recebida por c&#243;digo pode ser equipada imediatamente, sem reiniciar o jogo.</li>
+            <li>Nome oficial padronizado como “&#211;rbita - Miss&#227;o Espacial”.</li>
+            <li>Modal personalizado avisa sobre atualiza&#231;&#245;es dispon&#237;veis na Google Play e permite continuar jogando.</li>
+            <li>Toque definido como controle padr&#227;o para novos jogadores, com op&#231;&#227;o de escolher o joystick.</li>
+            <li>Resposta da nave ao joystick aprimorada e contador de tr&#234;s segundos ao retomar a partida.</li>
+            <li>Google Play Games, Agora é possível se conectar.</li>
+            <li>Progresso, recordes e skins sincronizados entre dispositivos Android com o Google Play Games conectado.</li>
+          </ul>
+        </details>
+        <details id="patch-1-2" class="history-version" data-patch-version="1.2">
+          <summary>Patch 1.2</summary>
+          <ul>
+            <li>Campanha espacial com 100 n&#237;veis, miss&#245;es e obst&#225;culos variados.</li>
+            <li>Controles por toque ou joystick, pulso, escudos e armas colet&#225;veis.</li>
+            <li>Dois perfis locais com progresso, recordes e estat&#237;sticas separados.</li>
+            <li>Hangar com skins de nave, pulso e rastro, incluindo visuais sazonais.</li>
+            <li>Resgate de c&#243;digos de presente para desbloquear skins permanentes ou tempor&#225;rias.</li>
+          </ul>
+        </details>
+      </section>
+</main>
+      <script>
+      (() => {
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const selectTab = (activeTab, moveFocus = false) => {
+          tabs.forEach((tab) => {
+            const selected = tab === activeTab;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            const panel = document.getElementById(tab.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !selected;
+          });
+          if (moveFocus) activeTab.focus();
+        };
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => selectTab(tab));
+          tab.addEventListener('keydown', (event) => {
+            let nextIndex = index;
+            if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+            else if (event.key === 'ArrowLeft') nextIndex = (index + tabs.length - 1) % tabs.length;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            selectTab(tabs[nextIndex], true);
+          });
+        });
+
+        const patchEntries = Array.from(document.querySelectorAll('.history-version'));
+        const patchButtons = Array.from(document.querySelectorAll('[data-patch-target]'));
+        const searchInput = document.getElementById('patch-search');
+        const emptyMessage = document.getElementById('patch-search-empty');
+        const collapseOtherPatches = (activeEntry) => {
+          patchEntries.forEach((entry) => {
+            if (entry !== activeEntry) entry.open = false;
+          });
+        };
+
+        patchEntries.forEach((entry) => {
+          entry.addEventListener('toggle', () => {
+            if (entry.open) collapseOtherPatches(entry);
+          });
+        });
+
+        patchButtons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const entry = document.getElementById(button.dataset.patchTarget);
+            if (!entry) return;
+            entry.open = true;
+            collapseOtherPatches(entry);
+            entry.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            entry.querySelector('summary')?.focus({ preventScroll: true });
+          });
+        });
+
+        searchInput?.addEventListener('input', () => {
+          const query = searchInput.value.trim().toLocaleLowerCase('pt-BR');
+          patchButtons.forEach((button) => {
+            const entry = document.getElementById(button.dataset.patchTarget);
+            const searchableText = `${button.textContent} ${entry?.textContent || ''}`.toLocaleLowerCase('pt-BR');
+            button.hidden = !searchableText.includes(query);
+          });
+          if (emptyMessage) emptyMessage.hidden = patchButtons.some((button) => !button.hidden);
+        });
+      })();
+    </script>
+</body>
 </html>
